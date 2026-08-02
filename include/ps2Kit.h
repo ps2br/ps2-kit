@@ -25,5 +25,6 @@
 extern GSGLOBAL *PS2Kit_InitPS2GL(void);
 extern void PS2Kit_SwapBuffers(GSGLOBAL *);
 extern void PS2Kit_QeueExec(GSGLOBAL *);
+extern void PS2Kit_Shutdown(GSGLOBAL *);
 
 #endif

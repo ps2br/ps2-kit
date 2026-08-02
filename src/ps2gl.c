@@ -27,7 +27,7 @@ GSGLOBAL *
 PS2Kit_InitPS2GL (void)
 {
     GSGLOBAL *gs = gsKit_init_global ();
-    gsKit_init_screen(gs);
+    gsKit_init_screen (gs);
 
     dmaKit_init (D_CTRL_RELE_OFF, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC,
                  D_CTRL_STD_OFF, D_CTRL_RCYC_8, 1 << DMA_CHANNEL_GIF);
@@ -47,4 +47,10 @@ void
 PS2Kit_QeueExec (GSGLOBAL *gs)
 {
     gsKit_queue_exec (gs);
+}
+
+void
+PS2Kit_Shutdown (GSGLOBAL *gs)
+{
+    PS2_GLShutdown ();
 }
