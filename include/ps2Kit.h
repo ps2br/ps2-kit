@@ -20,11 +20,19 @@
 #ifndef ps2Kit_h
 #define ps2Kit_h
 
-#include <gsKit.h>
+/************* BEGIN GS (Graphics Synthesizer) **********/
 
-extern GSGLOBAL *PS2Kit_InitPS2GL(void);
-extern void PS2Kit_SwapBuffers(GSGLOBAL *);
-extern void PS2Kit_QeueExec(GSGLOBAL *);
-extern void PS2Kit_Shutdown(GSGLOBAL *);
+typedef struct ps2kit_gscontext_t
+{
+    int Width;
+    int Height;
+} PS2Kit_GSContext;
+
+void PS2Kit_InitGSContext (PS2Kit_GSContext *);
+void PS2Kit_DeInitGSContext (PS2Kit_GSContext *);
+void PS2Kit_SwapGSBuffers (PS2Kit_GSContext *);
+void PS2Kit_ExecGSQeue (PS2Kit_GSContext *);
+
+/************* END GS (Graphics Synthesizer) ************/
 
 #endif

@@ -4,7 +4,7 @@ project(ps2Kit C)
 
 add_library(ps2Kit
     STATIC
-    src/ps2gl.c)
+    src/context.c)
 
 target_include_directories(ps2Kit PRIVATE include/)
 
@@ -21,5 +21,5 @@ install(
     ARCHIVE DESTINATION lib)
 
 install(
-    DIRECTORY include/
+    DIRECTORY   include/
     DESTINATION include)
