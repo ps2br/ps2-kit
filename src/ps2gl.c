@@ -33,7 +33,7 @@ PS2Kit_InitPS2GL (void)
                  D_CTRL_STD_OFF, D_CTRL_RCYC_8, 1 << DMA_CHANNEL_GIF);
     dmaKit_chan_init (DMA_CHANNEL_GIF);
 
-    PS2_GLInit (gs);
+    PS2GL_Init (gs);
     return gs;
 }
 
@@ -52,5 +52,5 @@ PS2Kit_QeueExec (GSGLOBAL *gs)
 void
 PS2Kit_Shutdown (GSGLOBAL *gs)
 {
-    PS2_GLShutdown ();
+    PS2GL_Shutdown ();
 }
