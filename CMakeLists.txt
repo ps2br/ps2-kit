@@ -6,15 +6,16 @@ add_library(ps2Kit
     STATIC
     src/ps2gl.c)
 
-target_include_directories(ps2Kit PRIVATE include/)
+target_include_directories(ps2Kit PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>)
 
-target_link_libraries(ps2Kit PRIVATE
-    packet
-    draw
-    graph
-    math3d
-    dma
-    ps2gl)
+target_link_libraries(ps2Kit PUBLIC
+    ps2gl
+    gskit_toolkit
+    gskit
+    dmakit
+    m)
 
 install(
     TARGETS ps2Kit

@@ -19,38 +19,29 @@
 
 #include "ps2Kit.h"
 
-#include <dmaKit.h>
-#include <gsKit.h>
 #include <ps2gl/context.h>
+#include <ps2gl/render.h>
 
-GSGLOBAL *
+PS2GL_Renderer *
 PS2Kit_InitPS2GL (void)
 {
-    GSGLOBAL *gs = gsKit_init_global ();
-    gsKit_init_screen (gs);
+    /** gsKit, the screen and the GIF DMA channel are set up by the renderer */
+    PS2GL_Renderer *renderer = PS2GL_InitGSKitRenderer ();
+    if (!renderer)
+        return NULL;
 
-    dmaKit_init (D_CTRL_RELE_OFF, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC,
-                 D_CTRL_STD_OFF, D_CTRL_RCYC_8, 1 << DMA_CHANNEL_GIF);
-    dmaKit_chan_init (DMA_CHANNEL_GIF);
-
-    PS2GL_Init (gs);
-    return gs;
+    PS2GL_Init (renderer);
+    return renderer;
 }
 
 void
-PS2Kit_SwapBuffers (GSGLOBAL *gs)
+PS2Kit_SwapBuffers (PS2GL_Renderer *renderer)
 {
-    gsKit_sync_flip (gs);
+    renderer->SwapBuffers (renderer);
 }
 
 void
-PS2Kit_QeueExec (GSGLOBAL *gs)
-{
-    gsKit_queue_exec (gs);
-}
-
-void
-PS2Kit_Shutdown (GSGLOBAL *gs)
+PS2Kit_Shutdown (void)
 {
     PS2GL_Shutdown ();
 }

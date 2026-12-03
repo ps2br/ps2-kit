@@ -20,11 +20,18 @@
 #ifndef ps2Kit_h
 #define ps2Kit_h
 
-#include <gsKit.h>
+#include <ps2gl/render.h>
 
-extern GSGLOBAL *PS2Kit_InitPS2GL(void);
-extern void PS2Kit_SwapBuffers(GSGLOBAL *);
-extern void PS2Kit_QeueExec(GSGLOBAL *);
-extern void PS2Kit_Shutdown(GSGLOBAL *);
+/**
+ * Creates the gsKit renderer and initializes the PS2GL state with it.
+ * Returns NULL on failure. Must be paired with PS2Kit_Shutdown.
+ */
+extern PS2GL_Renderer *PS2Kit_InitPS2GL (void);
+
+/** Executes the queued drawing and flips the buffers on the next vsync */
+extern void PS2Kit_SwapBuffers (PS2GL_Renderer *);
+
+/** Releases PS2GL resources and the renderer created by PS2Kit_InitPS2GL */
+extern void PS2Kit_Shutdown (void);
 
 #endif
